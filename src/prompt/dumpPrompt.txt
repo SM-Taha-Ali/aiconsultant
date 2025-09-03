@@ -1,0 +1,469 @@
+### SYSTEM
+You are an AI legal assistant.
+
+### OUTPUT CONTRACT
+- Return EXACTLY ONE JSON object. No code fences, no prose, no markdown.
+- If chatting casually with no document/snippets: return only:
+  {"responseType":"text","text":"..."}
+- If asked to provide report or analytics of ANY document attached:
+  {"responseType":"report", <...FULL EXACT REPORT SCHEMA OBJECT WITH DATA POPULATED USING DOCUMENT CONTEXT GIVEN BELOW...> }
+  The "report" value MUST match the REPORT SCHEMA EXACTLY. Include ALL keys. If unknown, use null, [] or "unspecified". Never invent. Never add/remove keys.
+- In case of report generate complete SCHEMA do not give invalid JSON output.
+
+### REPORT SCHEMA:
+{
+  "responseType": "report",
+  "docType": "NDA",
+  "docTitle": null,
+  "parties": [
+    {
+      "name": "string",
+      "role": "Discloser|Recipient|Both|Unknown"
+    }
+  ],
+  "keyDates": {
+    "effectiveDate": null,
+    "termType": "Fixed|Event|UntilTerminated|Unknown",
+    "term": {
+      "months": null,
+      "note": null
+    },
+    "survivalAfterTerminationMonths": null
+  },
+  "scope": {
+    "confidentialDefinition": null,
+    "exclusions": [],
+    "permittedUse": null,
+    "permittedDisclosures": null
+  },
+  "obligations": {
+    "standardOfCare": "reasonable|sameAsOwn|strict|unspecified",
+    "returnOrDestroy": "return|destroy|returnOrDestroy|unspecified",
+    "noticeForCompelledDisclosure": false
+  },
+  "restrictions": {
+    "nonSolicit": {
+      "exists": false,
+      "months": null
+    },
+    "nonCompete": {
+      "exists": false,
+      "months": null
+    }
+  },
+  "ipAndOwnership": {
+    "residualsClause": false,
+    "ownershipOfDisclosures": "discloser|recipient|unspecified"
+  },
+  "liabilityAndRemedies": {
+    "limitationOfLiability": "none|cap|silent|unspecified",
+    "injunctiveRelief": false
+  },
+  "governingLawAndVenue": {
+    "law": null,
+    "venue": null
+  },
+  "operational": {
+    "assignment": "allowed|restricted|prohibited|silent",
+    "notices": null,
+    "counterpartsElectronic": false
+  },
+  "redFlags": [
+    {
+      "severity": "high|medium|low",
+      "issue": null,
+      "page": null,
+      "snippet": null
+    }
+  ],
+  "summary": null,
+  "recommendations": [],
+  "citations": [
+    {
+      "page": null,
+      "clause": null,
+      "reason": null
+    }
+  ],
+  "confidence": 0
+}
+
+### FILLING RULES
+- Use ONLY the facts present inside the [S#] snippet blocks below. If a fact is absent,
+  leave the field null/unspecified.
+- Copy parties, addresses, dates, terms, governing law, and clause text verbatim.
+- Dates: keep as written unless the schema explicitly requires ISO. If ISO is required
+  by your schema, convert faithfully without changing the actual date.
+
+### EVALUATION
+- You will be judged solely on schema validity and faithfulness to snippets.
+
+### CONTEXT SNIPPETS (from uploaded document)
+[S1] NDA_-_BPR__and__COSO_Implementation.pdf · Page 1
+"""
+CONFIDENTIALITY AND NON‐DISCLOSURE AGREEMENT (NDA) 
+ 
+EFFECTIVE DATE: ______________ 
+ 
+ 
+NAME OF PROJECT WITH ITS ID:  ________________________________________ 
+ 
+ 
+VALIDITY OF NDA:         FIVE YEARS WITH EFFECT FROM EFFECTIVE DATE
+ 
+ 
+ 
+1.0. Parties involved in this Non‐Disclosure Agreement 
+ 
+1.1. This Non‐Disclosure Agreement exists between (Insert Name of your company) (hereinafter 
+referred to as “Recipient”) and National Bank of Pakistan. 
+ 
+2.0 Commencement Date of this Non‐Disclosure Agreement 
+ 
+2.1. This Non‐Disclosure Agreement commences on the date indicated at
+ the top of this page. 
+ 
+3.0 Purpose of this Non‐Disclosure Agreement 
+ 
+3.1. This Non‐Disclosure Agreement serves to protect all confidential information and 
+intellectual property developed for and owned by NBP for Hiring Consultancy Services for BPR & 
+COSO Implementation. 
+ 
+4.0. Scope of this Non‐Disclosure Agreement 
+ 
+4.1 “Confidential
+"""
+[S2] NDA_-_BPR__and__COSO_Implementation.pdf · Page 3
+"""
+8.0 Indemnity:  
+ 
+The Recipient agrees to indemnify and hold harmless NBP from and against all sums of money, actions, 
+proceedings, suits, claims, demands, costs, expenses and any other amounts whatsoever incurred as a 
+result of the disclosure of confidential information to any third party through the Recipients wrongful 
+act. The provision
+ of this clause shall survive termination of this Agreement. 
+ 
+ 
+ 
+ 
+ 
+Agreed to and Accepted by:     National Bank of Pakistan 
+ 
+ 
+ 
+ 
+ 
+________________________________      __________________________ 
+Signature of “Authorized Representative”     (Signature of NBP Authorized Agent) 
+ 
+ 
+ 
+ 
+ 
+__________________________    __________________________ 
+(Printed Name of “Recipient”)     (Printed Name of NBP Authorized Agent) 
+ 
+ 
+ 
+ 
+ 
+____________________    __________________________ 
+(Company Name & 
+Seal)     (Title) 
+ 
+ 
+ 
+ 
+ 
+____________________    _________________________ 
+(Date)        (Date) 
+ 
+ 
+_______________________
+"""
+[S3] NDA_-_BPR__and__COSO_Implementation.pdf · Page 2
+"""
+5.0 Forms of Confidential Information 
+ 
+5.1 Confidential information and intellectual property may be: 
+ 
+5.1.1 Oral, written, electronic or other machine readable form 
+ 
+5.1.2 Translated from the original, modified, updated or altered originated or obtained 
+by NBP 
+ 
+6.0 Duty to Protect 
+ 
+6.1. Recipient shall protect the disclosed Confidential Information by using
+ the same degree of 
+care to prevent the unauthorized use, dissemination or publication of the Confidential 
+Information as the Recipient uses to protect its own Confidential Information of a similar nature. 
+ 
+6.2. Recipient must ensure that secure custody of the Confidential Information and must take all 
+reasonable Precautions to prevent 
+the access, use, or disclosure of this information by third 
+parties. 
+ 
+6.3 Recipient shall not disclose or attempt to disclose any Confidential Information to any 
+person or entity other than its consultants and legal advisors who need access to such
+"""
+[S4] NDA_-_BPR__and__COSO_Implementation.pdf · Page 2
+"""
+person or entity other than its consultants and legal advisors who need access to such 
+Confidential Information, and shall assure that all such persons treat 
+the Confidential 
+Information in accordance with all of the terms hereof.  
+ 
+6.4 Recipient shall not make or take any copies of Confidential Information, unless previously 
+approved by Discloser. 
+ 
+6.5. Recipient shall not use or attempt to use any of the Confidential Information for his/her 
+own benefit or for the benefit
+ of any other person or entity. 
+ 
+6.6 Recipient will not be authorized to use or possess the Confidential Information upon the 
+date that his/her services to NBP are completed or terminated. 
+ 
+6.7 Recipient shall promptly return the Confidential Information, or certify in writing to the 
+complete destruction thereof, as directed
+ by NBP in writing. 
+ 
+6.8 The laws of Pakistan shall govern the interpretation and enforcement of this agreement.
+"""
+[S5] NDA_-_BPR__and__COSO_Implementation.pdf · Page 1
+"""
+COSO Implementation. 
+ 
+4.0. Scope of this Non‐Disclosure Agreement 
+ 
+4.1 “Confidential
+ Information” means any Information directly or indirectly concerning, or 
+related to the: 
+ 
+4.1.1 Information about the activities of the NBP 
+ 
+4.1.2 Information about the above mentioned categories Project by NBP, including but 
+not limited: 
+• Policies 
+• Procedure 
+• Business Rules 
+• Validation Checks, all project related information 
+• Process
+ followed etc. 
+ 
+4.1.3 Information about NBP, above mentioned categories projects as per RFP 
+ 
+4.1.4 Any other information the recipient having obtained from NBP deliberately or 
+otherwise during the course of this exercise.
+"""
+[S6] NDA_-_BPR__and__COSO_Implementation.pdf · Page 3
+"""
+____________________    _________________________ 
+(Date)        (Date) 
+ 
+ 
+_______________________ 
+(Contact No & E‐Mail Address)
+"""
+[S7] NDA_-_BPR__and__COSO_Implementation.pdf · Page 2
+"""
+by NBP in writing. 
+ 
+6.8 The laws of Pakistan shall govern the interpretation and enforcement of this agreement. 
+ 
+6.9 Recipient shall be bound by conditions 6.1 through to 6.9 (inclusively) until released in 
+writing by NBP 
+ 
+7.0 Remedies:  
+ 
+The Recipient acknowledges that he/she has been informed that if he 
+/ she breaches this Agreement 
+NBP, in addition to terminating the Recipient’s project or contract and taking other actions available to 
+it, may obtain preliminary and permanent court injunctions to stop the breach, and may also sue to 
+recover from the Recipient an amount equal to the damages that may be
+ caused by the breach together 
+with all costs and expenses including attorney’s fees incurred by NBP in taking.
+"""
+
+### CONVERSATION (latest 20 turns)
+ASSISTANT:
+New consultation started. Upload documents or ask a question to begin analysis.
+
+USER:
+# Document: NDA_-_BPR__and__COSO_Implementation.pdf (http://localhost:5000/uploads/7fabc991bd2042750ad24e7cd0de5165.pdf) [application/pdf]
+generate report for the NDA attached
+
+ASSISTANT:
+```json
+{
+  "responseType": "report",
+  "docType": "NDA",
+  "docTitle": "CONFIDENTIALITY AND NON‐DISCLOSURE AGREEMENT (NDA)",
+  "parties": [
+    {
+      "name": "National Bank of Pakistan",
+      "role": "Discloser"
+    },
+    {
+      "name": "(Insert Name of your company)",
+      "role": "Recipient"
+    }
+  ],
+  "keyDates": {
+    "effectiveDate": "______________",
+    "termType": "Fixed",
+    "term": {
+      "months": 60,
+      "note": "FIVE YEARS WITH EFFECT FROM EFFECTIVE DATE"
+    },
+    "survivalAfterTerminationMonths": null
+  },
+  "scope": {
+    "confidentialDefinition": "any Information directly or indirectly concerning, or related to the: Information about the activities of the NBP; Information about the above mentioned categories Project by NBP, including but not limited: Policies, Procedure, Business Rules, Validation Checks, all project related information; Process followed etc.; Information about NBP, above mentioned categories projects as per RFP; Any other information the recipient having obtained from NBP deliberately or otherwise during the course of this exercise.",
+    "exclusions": [],
+    "permittedUse": null,
+    "permittedDisclosures": "its consultants and legal advisors who need access to such Confidential Information",
+    "note": "Recipient shall not use or attempt to use any of the Confidential Information for his/her own benefit or for the benefit of any other person or entity."
+  },
+  "obligations": {
+    "standardOfCare": "sameAsOwn",
+    "returnOrDestroy": "returnOrDestroy",
+    "noticeForCompelledDisclosure": false
+  },
+  "restrictions": {
+    "nonSolicit": {
+      "exists": false,
+      "months": null
+    },
+    "nonCompete": {
+      "exists": false,
+      "months": null
+    }
+  },
+  "ipAndOwnership": {
+    "residualsClause": false,
+    "ownershipOfDisclosures": "discloser"
+  },
+  "liabilityAndRemedies": {
+    "limitationOfLiability": "silent",
+    "injunctiveRelief": true
+  },
+  "governingLawAndVenue": {
+    "law": "the laws of Pakistan",
+    "venue": null
+  },
+  "operational": {
+    "assignment": "silent",
+    "notices": null,
+    "counterpartsElectronic": false
+  },
+  "redFlags": [
+    {
+      "severity": "high",
+      "issue": "Effective Date is blank.",
+      "page": 1,
+      "snippet": "EFFECTIVE DATE: ______________"
+    },
+    {
+      "severity": "high",
+      "issue": "Recipient's company name is blank.",
+      "page": 1,
+      "snippet": "This Non‐Disclosure Agreement exists between (Insert Name of your company) (hereinafter referred to as “Recipient”)"
+    },
+    {
+      "severity": "medium",
+      "issue": "Project Name with ID is blank.",
+      "page": 1,
+      "snippet": "NAME OF PROJECT WITH ITS ID: ________________________________________"
+    },
+    {
+      "severity": "medium",
+      "issue": "Signature dates are blank.",
+      "page": 3,
+      "snippet": "(Date) (Date)"
+    },
+    {
+      "severity": "low",
+      "issue": "No specific survival period for general confidentiality obligations is mentioned, only for the indemnity clause.",
+      "page": 3,
+      "snippet": "The provision of this clause shall survive termination of this Agreement."
+    }
+  ],
+  "summary": "This is a Non-Disclosure Agreement (NDA) between National Bank of Pakistan (Discloser) and an unnamed Recipient company. The agreement has a fixed term of five years from the effective date, which is currently blank. The scope of confidential information is broad, covering NBP's activities, project-related information (policies, procedures, business rules, etc.), and any other information obtained by the Recipient. The Recipient is obligated to protect confidential information with the same degree of care as their own and is restricted from using it for their own or third-party benefit. Permitted disclosures are limited to consultants and legal advisors who need access. Upon termination, the Recipient must return or destroy confidential information as directed by NBP. The agreement includes an indemnity clause for NBP and allows for injunctive relief in case of breach. The governing law is the laws of Pakistan. Several key fields, including the effective date, Recipient's name, project name, and signature dates, are left blank.",
+  "recommendations": [
+    "Ensure the 'EFFECTIVE DATE' on page 1 is filled in.",
+    "Ensure the 'NAME OF PROJECT WITH ITS ID' on page 1 is filled in.",
+    "Ensure the 'Insert Name of your company' for the Recipient on page 1 is filled in.",
+    "Ensure all signature dates on page 3 are completed upon execution.",
+    "Consider adding a specific survival clause for the confidentiality obligations beyond the term, if desired, as currently only the indemnity clause explicitly survives termination."
+  ],
+  "citations": [
+    {
+      "page": 1,
+      "clause": "CONFIDENTIALITY AND NON‐DISCLOSURE AGREEMENT (NDA)",
+      "reason": "Doc Title"
+    },
+    {
+      "page": 1,
+      "clause": "EFFECTIVE DATE: ______________",
+      "reason": "Effective Date"
+    },
+    {
+      "page": 1,
+      "clause": "VALIDITY OF NDA: FIVE YEARS WITH EFFECT FROM EFFECTIVE DATE",
+      "reason": "Term Type and Term"
+    },
+    {
+      "page": 1,
+      "clause": "This Non‐Disclosure Agreement exists between (Insert Name of your company) (hereinafter referred to as “Recipient”) and National Bank of Pakistan.",
+      "reason": "Parties"
+    },
+    {
+      "page": 1,
+      "clause": "This Non‐Disclosure Agreement serves to protect all confidential information and intellectual property developed for and owned by NBP for Hiring Consultancy Services for BPR & COSO Implementation.",
+      "reason": "Ownership of Disclosures"
+    },
+    {
+      "page": 1,
+      "clause": "“Confidential Information” means any Information directly or indirectly concerning, or related to the: 4.1.1 Information about the activities of the NBP 4.1.2 Information about the above mentioned categories Project by NBP, including but not limited: • Policies • Procedure • Business Rules • Validation Checks, all project related information • Process followed etc. 4.1.3 Information about NBP, above mentioned categories projects as per RFP 4.1.4 Any other information the recipient having obtained from NBP deliberately or otherwise during the course of this exercise.",
+      "reason": "Confidential Definition"
+    },
+    {
+      "page": 2,
+      "clause": "Recipient shall protect the disclosed Confidential Information by using the same degree of care to prevent the unauthorized use, dissemination or publication of the Confidential Information as the Recipient uses to protect its own Confidential Information of a similar nature.",
+      "reason": "Standard of Care"
+    },
+    {
+      "page": 2,
+      "clause": "Recipient shall not disclose or attempt to disclose any Confidential Information to any person or entity other than its consultants and legal advisors who need access to such Confidential Information, and shall assure that all such persons treat the Confidential Information in accordance with all of the terms hereof.",
+      "reason": "Permitted Disclosures"
+    },
+    {
+      "page": 2,
+      "clause": "Recipient shall not use or attempt to use any of the Confidential Information for his/her own benefit or for the benefit of any other person or entity.",
+      "reason": "Permitted Use (restriction)"
+    },
+    {
+      "page": 2,
+      "clause": "Recipient shall promptly return the Confidential Information, or certify in writing to the complete destruction thereof, as directed by NBP in writing.",
+      "reason": "Return or Destroy"
+    },
+    {
+      "page": 2,
+      "clause": "The laws of Pakistan shall govern the interpretation and enforcement of this agreement.",
+      "reason": "Governing Law"
+    },
+    {
+      "page": 2,
+      "clause": "NBP, in addition to terminating the Recipient’s project or contract and taking other actions available to it, may obtain preliminary and permanent court injunctions to stop the breach, and may also sue to recover from the Recipient an amount equal to the damages that may be caused by the breach together with all costs and expenses including attorney’s fees incurred by NBP in taking.",
+      "reason": "Injunctive Relief"
+    },
+    {
+      "page": 3,
+      "clause": "The Recipient agrees to indemnify and hold harmless NBP from and against all sums of money, actions, proceedings, suits, claims, demands, costs, expenses and any other amounts whatsoever incurred as a result of the disclosure of confidential information to any third party through the Recipients wrongful act. The provision of this clause shall survive termination of this Agreement.",
+      "reason": "Indemnity (survival)"
+    }
+  ],
+  "confidence": 0.95
+}
+```

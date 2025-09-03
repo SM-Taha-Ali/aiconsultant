@@ -1,0 +1,76 @@
+{
+    "responseType": "report",
+    "docType": "NDA",
+    "docTitle": null,
+    "parties": [
+        {
+            "name": "string",
+            "role": "Discloser|Recipient|Both|Unknown"
+        }
+    ],
+    "keyDates": {
+        "effectiveDate": null,
+        "termType": "Fixed|Event|UntilTerminated|Unknown",
+        "term": {
+            "months": null,
+            "note": null
+        },
+        "survivalAfterTerminationMonths": null
+    },
+    "scope": {
+        "confidentialDefinition": null,
+        "exclusions": [],
+        "permittedUse": null,
+        "permittedDisclosures": null
+    },
+    "obligations": {
+        "standardOfCare": "reasonable|sameAsOwn|strict|unspecified",
+        "returnOrDestroy": "return|destroy|returnOrDestroy|unspecified",
+        "noticeForCompelledDisclosure": false
+    },
+    "restrictions": {
+        "nonSolicit": {
+            "exists": false,
+            "months": null
+        },
+        "nonCompete": {
+            "exists": false,
+            "months": null
+        }
+    },
+    "ipAndOwnership": {
+        "residualsClause": false,
+        "ownershipOfDisclosures": "discloser|recipient|unspecified"
+    },
+    "liabilityAndRemedies": {
+        "limitationOfLiability": "none|cap|silent|unspecified",
+        "injunctiveRelief": false
+    },
+    "governingLawAndVenue": {
+        "law": null,
+        "venue": null
+    },
+    "operational": {
+        "assignment": "allowed|restricted|prohibited|silent",
+        "notices": null,
+        "counterpartsElectronic": false
+    },
+    "redFlags": [
+        {
+            "severity": "high|medium|low",
+            "issue": null,
+            "page": null,
+            "snippet": null
+        }
+    ],
+    "summary": null,
+    "recommendations": [],
+    "citations": [
+        {
+            "page": null,
+            "clause": null,
+            "reason": null
+        }
+    ],
+    "confidence": 0.0
+}
